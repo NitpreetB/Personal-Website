@@ -28,7 +28,6 @@ export type TripMoment = {
 export type Trip = {
   id: string;
   title: string;
-  accent: string; // the word in the title rendered italic + gold
   location: string;
   dates: string;
   coords: string;
@@ -43,7 +42,6 @@ export const trips: Trip[] = [
   {
     id: 'nyc-2026',
     title: 'New York City',
-    accent: 'City',
     location: 'New York, USA',
     dates: 'May 15 — 18, 2026',
     coords: '40.71° N, 74.00° W',
@@ -126,7 +124,6 @@ export const trips: Trip[] = [
   {
     id: 'italy-2026',
     title: 'Across the Italian Canvas',
-    accent: 'Italian',
     location: 'Venice → Rome',
     dates: 'April 24 — May 1, 2026',
     coords: '41.90° N, 12.50° E',

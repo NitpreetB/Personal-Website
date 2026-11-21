@@ -19,10 +19,10 @@ import RouteGradePage from '@/components/pages/RouteGradePage';
 
 function Layout() {
   return (
-    <div className="grain">
+    <>
       <ScrollToTop />
       <Outlet />
-    </div>
+    </>
   );
 }
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Disc3 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { Image } from '@/components/ui/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SegmentedControl from '@/components/SegmentedControl';
@@ -129,154 +130,92 @@ function formatDate(dateStr: string) {
   });
 }
 
-/** Spinning vinyl record that peeks out from behind the album cover. */
-function Vinyl({ color, spinning }: { color: string; spinning: boolean }) {
+/** Vinyl record that peeks out from behind the album cover and slides further out on hover. */
+function Vinyl({ color }: { color: string }) {
   return (
-    <motion.div
+    <div
       aria-hidden
-      animate={spinning ? { rotate: 360 } : undefined}
-      transition={{ repeat: Infinity, ease: 'linear', duration: 6 }}
       className="absolute inset-[6%] rounded-full"
       style={{
         background:
-          'repeating-radial-gradient(circle at 50% 50%, #0e0e13 0px, #0e0e13 2px, #1c1c24 3px, #0e0e13 5px)',
-        boxShadow: '0 0 40px rgba(0,0,0,0.7)',
+          'repeating-radial-gradient(circle at 50% 50%, var(--color-bg) 0px, var(--color-bg) 2px, var(--color-surface) 3px, var(--color-bg) 5px)',
       }}
     >
-      {/* label */}
-      <div
-        className="absolute inset-[36%] rounded-full border border-black/40"
-        style={{ backgroundColor: color }}
-      />
+      {/* label: the album's own colour is part of the illustration */}
+      <div className="absolute inset-[36%] rounded-full" style={{ backgroundColor: color }} />
       <div className="absolute inset-[47%] rounded-full bg-background" />
-      {/* light streak so the spin reads */}
-      <div
-        className="absolute inset-0 rounded-full"
-        style={{
-          background:
-            'conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,0.07) 20deg, transparent 45deg, transparent 180deg, rgba(255,255,255,0.05) 200deg, transparent 225deg)',
-        }}
-      />
-    </motion.div>
+    </div>
   );
 }
 
 function AlbumSection({ album, index }: { album: Album; index: number }) {
   const isLeft = index % 2 === 0;
-  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <motion.article
-      layout
-      transition={{ type: 'spring', stiffness: 200, damping: 30 }}
-      className="relative w-full overflow-hidden border-b border-light-gray"
-    >
-      {/* per-album color wash over the dark background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `radial-gradient(60rem 30rem at ${isLeft ? '20%' : '80%'} 50%, ${album.primaryColor}2e, transparent 70%)`,
-        }}
-      />
-
-      <div className="relative max-w-site mx-auto px-[5%] py-20 md:py-28">
-        <div
-          className={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center ${
-            isLeft ? '' : ''
-          }`}
-        >
+    <motion.article layout transition={{ duration: 0.2, ease: 'easeOut' }} className="w-full">
+      <div className="mx-auto max-w-site px-4 py-16 md:px-8 md:py-24">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Cover + vinyl */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-15% 0px' }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className={`lg:col-span-5 ${isLeft ? 'lg:order-1' : 'lg:order-2 lg:col-start-8'}`}
-          >
+          <div className={`lg:col-span-5 ${isLeft ? 'lg:order-1' : 'lg:order-2 lg:col-start-8'}`}>
             <div className="group relative">
-              {/* vinyl slides out on hover */}
               <div
-                className={`absolute top-0 bottom-0 aspect-square transition-transform duration-700 ease-out ${
+                className={`absolute bottom-0 top-0 aspect-square transition-transform duration-200 ease-out ${
                   isLeft
-                    ? 'left-0 group-hover:translate-x-[38%] translate-x-[22%]'
-                    : 'right-0 group-hover:-translate-x-[38%] -translate-x-[22%]'
+                    ? 'left-0 translate-x-[22%] group-hover:translate-x-[38%]'
+                    : 'right-0 -translate-x-[22%] group-hover:-translate-x-[38%]'
                 }`}
               >
-                <Vinyl color={album.primaryColor} spinning={!prefersReducedMotion} />
+                <Vinyl color={album.primaryColor} />
               </div>
 
-              <motion.div
-                whileHover={{ scale: 1.02, rotate: isLeft ? -0.5 : 0.5 }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
-                className={`relative w-[82%] aspect-square overflow-hidden border border-light-gray ${
-                  isLeft ? '' : 'ml-auto'
-                }`}
-                style={{ boxShadow: `0 24px 80px -24px ${album.primaryColor}66` }}
-              >
-                <img
+              <div className={`relative w-[82%] ${isLeft ? '' : 'ml-auto'}`}>
+                <Image
                   src={album.coverUrl}
-                  alt={`${album.title} — ${album.artist} cover`}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
+                  alt={`${album.title} by ${album.artist}, album cover`}
+                  frameClassName="aspect-square w-full rounded-md"
+                  className="h-full w-full object-cover"
                 />
-              </motion.div>
+              </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Text */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-15% 0px' }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className={`lg:col-span-7 ${isLeft ? 'lg:order-2' : 'lg:order-1 lg:col-start-1'}`}
-          >
-            <p className="eyebrow mb-5" style={{ color: album.primaryColor }}>
-              <Disc3 className="inline w-3.5 h-3.5 mr-2 -mt-0.5" />
+          <div className={`lg:col-span-7 ${isLeft ? 'lg:order-2' : 'lg:order-1 lg:col-start-1'}`}>
+            <time dateTime={album.releaseDate} className="font-sans text-sm text-muted">
               {formatDate(album.releaseDate)}
-            </p>
+            </time>
 
-            <h2 className="font-heading text-4xl md:text-6xl font-light leading-[1.02] text-foreground">
+            <h2 className="mt-2 font-serif text-2xl font-light text-foreground md:text-3xl">
               {album.title}
             </h2>
-            <p className="mt-3 font-heading italic text-2xl md:text-3xl text-dark-gray">
-              {album.artist}
-            </p>
+            <p className="mt-2 font-sans text-lg text-muted">{album.artist}</p>
 
-            {/* Animated rating meter */}
-            <div className="mt-8 flex items-center gap-5 max-w-md">
-              <div className="flex-1 h-[3px] bg-light-gray overflow-hidden">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: album.rating / 10 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-full w-full origin-left"
-                  style={{ backgroundColor: album.primaryColor }}
-                />
+            <div className="mt-8 flex max-w-md items-center gap-4">
+              <div
+                className="h-1 flex-1 overflow-hidden rounded-full bg-surface"
+                role="meter"
+                aria-valuemin={0}
+                aria-valuemax={10}
+                aria-valuenow={album.rating}
+                aria-label="Rating"
+              >
+                <div className="h-full rounded-full bg-accent" style={{ width: `${album.rating * 10}%` }} />
               </div>
-              <span className="font-heading italic text-2xl text-foreground shrink-0">
+              <span className="shrink-0 font-sans text-lg tabular-nums text-foreground">
                 {album.rating.toFixed(1)}
-                <span className="text-secondary text-base not-italic font-paragraph"> /10</span>
+                <span className="text-sm text-muted"> / 10</span>
               </span>
             </div>
 
-            <p className="mt-8 font-paragraph text-lg leading-relaxed text-dark-gray max-w-xl border-l-2 pl-6" style={{ borderColor: `${album.primaryColor}99` }}>
-              {album.review}
-            </p>
+            <p className="mt-8 max-w-xl font-sans text-lg text-muted">{album.review}</p>
 
             {album.link && (
-              <a
-                href={album.link}
-                target="_blank"
-                rel="noreferrer"
-                className="group/link mt-10 inline-flex items-center gap-3 font-paragraph text-xs uppercase tracking-widestplus text-foreground border-b border-accent pb-2 hover:text-accent transition-colors duration-300"
-              >
+              <a href={album.link} target="_blank" rel="noreferrer" className="link mt-8">
                 Listen
-                <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
     </motion.article>
@@ -290,42 +229,25 @@ export default function MusicPage() {
   const sortedAlbums = useMemo(() => {
     const copy = [...albums];
     copy.sort((a, b) => {
-      const av =
-        sortKey === 'releaseDate' ? new Date(a.releaseDate).getTime() : a.rating;
-      const bv =
-        sortKey === 'releaseDate' ? new Date(b.releaseDate).getTime() : b.rating;
+      const av = sortKey === 'releaseDate' ? new Date(a.releaseDate).getTime() : a.rating;
+      const bv = sortKey === 'releaseDate' ? new Date(b.releaseDate).getTime() : b.rating;
       return sortDir === 'asc' ? av - bv : bv - av;
     });
     return copy;
   }, [sortKey, sortDir]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-background">
       <Header />
 
       <main className="flex-1">
-        {/* Title + controls */}
-        <section className="w-full max-w-site mx-auto px-[5%] pt-40 md:pt-48 pb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <p className="eyebrow mb-6">The Takes — on rotation</p>
-            <h1 className="font-heading text-5xl md:text-7xl font-light tracking-tight text-foreground">
-              Now <em className="text-accent">spinning</em>
-            </h1>
-            <p className="mt-8 font-paragraph text-lg md:text-xl text-dark-gray leading-relaxed max-w-2xl">
-              Albums rated without mercy and revisited over time.
-            </p>
-          </motion.div>
+        <section className="mx-auto w-full max-w-site px-4 pb-8 pt-32 md:px-8">
+          <h1 className="font-serif text-2xl font-light text-foreground md:text-3xl">Music</h1>
+          <p className="mt-6 max-w-2xl font-sans text-lg text-muted">
+            Albums I've rated, revisited over time.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.25 }}
-            className="mt-12 flex flex-wrap items-end gap-x-10 gap-y-6"
-          >
+          <div className="mt-12 flex flex-wrap items-end gap-x-8 gap-y-6">
             <SegmentedControl
               id="music-sort"
               label="Sort by"
@@ -338,7 +260,7 @@ export default function MusicPage() {
             />
             <SegmentedControl
               id="music-dir"
-              label="Direction"
+              label="Order"
               value={sortDir}
               onChange={setSortDir}
               options={[
@@ -346,14 +268,13 @@ export default function MusicPage() {
                 { value: 'asc', label: sortKey === 'rating' ? 'Low → High' : 'Old → New' },
               ]}
             />
-            <p className="ml-auto font-paragraph text-sm text-secondary">
-              {sortedAlbums.length} albums on the shelf
+            <p className="font-sans text-sm tabular-nums text-muted md:ml-auto">
+              {sortedAlbums.length} albums
             </p>
-          </motion.div>
+          </div>
         </section>
 
-        {/* Albums */}
-        <section className="w-full border-t border-light-gray">
+        <section className="w-full">
           {sortedAlbums.map((album, idx) => (
             <AlbumSection key={album.id} album={album} index={idx} />
           ))}

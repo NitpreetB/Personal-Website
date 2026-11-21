@@ -1,13 +1,9 @@
-/**
- * Single source of truth for personal details and social links.
- * ⚠️ Update email + LinkedIn with your real handles.
- */
+/** Single source of truth for personal details and social links. */
 export const site = {
   name: 'Nitpreet Bamra',
-  role: 'Engineer · Analyst · Student',
-  tagline: "I'm an engineer, a traveler, and athlete.",
+  headline:
+    'Data science master’s student at UBC and Waterloo mechatronics engineer. I build ML models, data pipelines, and tools like RouteGrade.',
   location: 'Mississauga ↔ Waterloo, Ontario',
-  currently: 'Data Analyst @ Super.com',
   email: 'nitpreetbamra@gmail.com',
   github: 'https://github.com/NitpreetB',
   linkedin: 'https://www.linkedin.com/in/nitpreetbamra/',

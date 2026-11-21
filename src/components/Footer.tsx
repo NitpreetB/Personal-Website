@@ -1,57 +1,42 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import { site } from '@/data/site';
+import CopyEmail from '@/components/CopyEmail';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-panel border-t border-light-gray relative overflow-hidden">
-      {/* faint gold glow */}
-      <div
-        className="absolute -top-40 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] rounded-full opacity-[0.07] pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, #E3A857, transparent)' }}
-      />
-
-      <div className="max-w-site mx-auto px-[5%] pt-24 pb-12 relative">
-        <div className="mb-20">
-          <p className="eyebrow mb-6">Correspondence</p>
-          <a
-            href={`mailto:${site.email}`}
-            className="group inline-flex items-center gap-x-3 gap-y-2 flex-wrap font-heading text-2xl md:text-4xl text-foreground hover:text-accent transition-colors duration-300"
-          >
-            <span className="italic">Write to me —</span>
-            <span className="border-b border-accent/40 group-hover:border-accent transition-colors">
-              {site.email}
-            </span>
-            <ArrowUpRight className="w-5 h-5 md:w-7 md:h-7 text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
+    <footer className="w-full bg-surface">
+      <div className="mx-auto max-w-site px-4 pb-12 pt-24 md:px-8">
+        <h2 className="font-serif text-2xl text-foreground md:text-3xl">
+          Get in touch
+        </h2>
+        <div className="mt-6 flex flex-wrap items-center gap-6">
+          <a href={`mailto:${site.email}`} className="btn-primary">
+            Email me
           </a>
+          <CopyEmail />
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10 pt-8 border-t border-light-gray">
-          <div>
-            <p className="font-heading italic text-xl text-foreground mb-1">
-              {site.name}
-            </p>
-            <p className="font-paragraph text-sm text-secondary">
-              © {currentYear}
-            </p>
-          </div>
+        <div className="mt-24 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <p className="font-sans text-sm text-muted">
+            © <span className="tabular-nums">{currentYear}</span> {site.name}
+          </p>
 
-          <div className="flex flex-wrap gap-x-8 gap-y-3 font-paragraph text-xs uppercase tracking-widestplus">
-            <Link to="/projects" className="text-dark-gray hover:text-accent transition-colors">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 font-sans text-sm">
+            <Link to="/projects" className="text-muted transition-colors duration-200 hover:text-accent">
               Projects
             </Link>
-            <Link to="/work" className="text-dark-gray hover:text-accent transition-colors">
+            <Link to="/work" className="text-muted transition-colors duration-200 hover:text-accent">
               Experience
             </Link>
-            <Link to="/story" className="text-dark-gray hover:text-accent transition-colors">
+            <Link to="/story" className="text-muted transition-colors duration-200 hover:text-accent">
               Story
             </Link>
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className="text-dark-gray hover:text-accent transition-colors">
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="text-muted transition-colors duration-200 hover:text-accent">
               GitHub
             </a>
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-dark-gray hover:text-accent transition-colors">
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted transition-colors duration-200 hover:text-accent">
               LinkedIn
             </a>
           </div>

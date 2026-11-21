@@ -5,6 +5,8 @@ export type Project = {
   tags: string[];
   featured?: boolean;
   link?: string;
+  /** Real screenshot / chart / GIF of the project, e.g. '/photos/projects/detectme.gif'. Shown on cards when set. */
+  image?: string;
   problemStatement?: string;
   approachTaken?: string;
   resultsImpact?: string;

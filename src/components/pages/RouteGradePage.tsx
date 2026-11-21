@@ -1,13 +1,8 @@
-import { motion } from 'framer-motion';
-import {
-  MapPin,
-  Route,
-  Gauge,
-  Map,
-  UserCheck,
-  Globe,
-} from 'lucide-react';
+import { MapPin, Route, Gauge, Map, UserCheck, Globe, ArrowUpRight } from 'lucide-react';
 import PageShell from '@/components/PageShell';
+import { Image } from '@/components/ui/image';
+
+const APP_URL = 'https://routegrade-web.vercel.app';
 
 const features = [
   {
@@ -49,137 +44,86 @@ const features = [
 ];
 
 const stackGroups: { label: string; items: string[] }[] = [
-  {
-    label: 'Frontend',
-    items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'MapLibre GL'],
-  },
-  {
-    label: 'Backend',
-    items: ['FastAPI', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'Supabase Auth'],
-  },
-  {
-    label: 'Data & Providers',
-    items: ['dbt', 'Nominatim', 'OSRM', 'Open-Elevation'],
-  },
+  { label: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'MapLibre GL'] },
+  { label: 'Backend', items: ['FastAPI', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'Supabase Auth'] },
+  { label: 'Data & providers', items: ['dbt', 'Nominatim', 'OSRM', 'Open-Elevation'] },
 ];
 
 export default function RouteGradePage() {
   return (
     <PageShell
-      eyebrow="Featured Build"
       title="RouteGrade"
       intro="A route quality platform for runners and walkers — it doesn't just find you a route, it tells you whether it's actually a good one."
     >
-      {/* Logo — the gateway to the live app */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col items-center mb-24 md:mb-32"
-      >
-        <a
-          href="https://routegrade-web.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group block border border-light-gray hover:border-accent transition-colors duration-500 p-3"
-          aria-label="Launch RouteGrade"
-        >
-          <img
-            src="/routegrade-logo.svg"
-            alt="RouteGrade logo"
-            className="w-48 h-48 md:w-64 md:h-64 object-cover saturate-[0.85] group-hover:saturate-100 group-hover:scale-[1.02] transition-all duration-700 ease-out"
-          />
-        </a>
-      </motion.div>
+      <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
+        Open RouteGrade
+        <ArrowUpRight className="h-4 w-4" />
+      </a>
 
-      {/* What it is */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="mb-24 md:mb-32"
-      >
-        <p className="eyebrow mb-6">01 — What it is</p>
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          <h2 className="md:col-span-5 font-heading text-3xl md:text-4xl font-light text-foreground leading-snug">
-            Not every route is created equal.
-          </h2>
-          <div className="md:col-span-7 space-y-6 font-paragraph text-base md:text-lg text-dark-gray leading-relaxed">
-            <p>
-              Most mapping tools answer one question: how do I get from A to B?
-              RouteGrade answers a different one — is this a route I&apos;d
-              actually want to run? It assesses streets and trails for quality
-              and safety, scoring each candidate on the things that matter when
-              you&apos;re on foot: traffic, lighting, sidewalks, elevation,
-              scenery, surface, intersections, and reported safety incidents.
-            </p>
-            <p>
-              Give it a starting address and a target distance, and it
-              generates loop routes from the real road network, grades each
-              one, and lets you pick the best — then save it for next time.
-            </p>
-          </div>
+      <figure className="mt-12 rounded-lg bg-surface p-2">
+        <Image
+          src="/photos/routegrade-app.jpg"
+          alt="RouteGrade showing a 4.9 km loop in downtown Toronto graded B, with distance, time, elevation and a breakdown of why it got that grade"
+          width={1600}
+          height={1000}
+          frameClassName="aspect-[16/10] w-full rounded-md"
+          className="h-full w-full object-cover"
+        />
+        <figcaption className="px-4 py-4 font-sans text-sm text-muted">
+          A 4.9 km loop from Nathan Phillips Square, graded B with the score breakdown.
+        </figcaption>
+      </figure>
+
+      <section className="mt-24 grid grid-cols-1 gap-8 md:grid-cols-12">
+        <h2 className="font-serif text-xl font-light text-foreground md:col-span-5 md:text-2xl">
+          Not every route is created equal.
+        </h2>
+        <div className="space-y-6 font-sans text-base text-muted md:col-span-7 md:text-lg">
+          <p>
+            Most mapping tools answer one question: how do I get from A to B? RouteGrade answers a
+            different one — is this a route I&apos;d actually want to run? It assesses streets and
+            trails for quality and safety, scoring each candidate on the things that matter when
+            you&apos;re on foot: traffic, lighting, sidewalks, elevation, scenery, surface,
+            intersections, and reported safety incidents.
+          </p>
+          <p>
+            Give it a starting address and a target distance, and it generates loop routes from the
+            real road network, grades each one, and lets you pick the best — then save it for next
+            time.
+          </p>
         </div>
-      </motion.div>
+      </section>
 
-      {/* Features */}
-      <div className="mb-24 md:mb-32">
-        <p className="eyebrow mb-10">02 — Key features</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-light-gray border border-light-gray">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="group bg-panel p-8 hover:bg-background transition-colors duration-500"
-            >
-              <feature.icon className="w-5 h-5 text-secondary group-hover:text-accent transition-colors duration-300" />
-              <h3 className="mt-5 font-heading text-xl font-light text-foreground group-hover:text-accent transition-colors duration-300">
-                {feature.title}
-              </h3>
-              <p className="mt-3 font-paragraph text-sm text-secondary leading-relaxed">
-                {feature.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      {/* Tech stack */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <p className="eyebrow mb-10">03 — Under the hood</p>
-        <div className="space-y-8">
-          {stackGroups.map((group) => (
-            <div
-              key={group.label}
-              className="grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline py-6 border-b border-light-gray"
-            >
-              <span className="md:col-span-3 font-heading italic text-lg text-secondary">
-                {group.label}
-              </span>
-              <div className="md:col-span-9 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="font-paragraph text-[0.65rem] uppercase tracking-widestplus text-secondary border border-light-gray px-3 py-1 hover:border-accent hover:text-accent transition-colors duration-300"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+      <section className="mt-24">
+        <h2 className="font-serif text-xl font-light text-foreground md:text-2xl">Features</h2>
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => (
+            <div key={feature.title} className="rounded-lg bg-surface p-6">
+              <feature.icon className="h-4 w-4 text-muted" />
+              <h3 className="mt-4 font-serif text-lg text-foreground">{feature.title}</h3>
+              <p className="mt-2 font-sans text-sm text-muted">{feature.description}</p>
             </div>
           ))}
         </div>
-      </motion.div>
+      </section>
+
+      <section className="mt-24">
+        <h2 className="font-serif text-xl font-light text-foreground md:text-2xl">Stack</h2>
+        <dl className="mt-8 space-y-6">
+          {stackGroups.map((group) => (
+            <div key={group.label} className="grid grid-cols-1 items-baseline gap-2 md:grid-cols-12 md:gap-4">
+              <dt className="font-sans text-base text-foreground md:col-span-3">{group.label}</dt>
+              <dd className="flex flex-wrap gap-2 md:col-span-9">
+                {group.items.map((item) => (
+                  <span key={item} className="chip">
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </PageShell>
   );
 }

@@ -1,8 +1,8 @@
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { Image } from '@/components/ui/image';
 import { projects } from '@/data/projects';
 
 export default function ProjectDetailPage() {
@@ -12,124 +12,104 @@ export default function ProjectDetailPage() {
   const next = index >= 0 ? projects[(index + 1) % projects.length] : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-background">
       <Header />
 
-      <main className="flex-1 w-full max-w-site mx-auto px-[5%] pt-40 md:pt-48 pb-24">
+      <main className="mx-auto w-full max-w-site flex-1 px-4 pb-24 pt-32 md:px-8">
         {!project ? (
-          <div className="text-center py-32">
-            <h1 className="font-heading text-4xl font-light text-foreground mb-6">
+          <div className="py-32 text-center">
+            <h1 className="mb-6 font-serif text-2xl font-light text-foreground">
               Project not found
             </h1>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 font-paragraph text-sm uppercase tracking-widestplus text-accent hover:text-foreground transition-colors duration-300"
-            >
-              <ArrowLeft className="w-4 h-4" />
+            <Link to="/projects" className="link">
+              <ArrowLeft className="h-4 w-4" />
               All projects
             </Link>
           </div>
         ) : (
           <>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 font-paragraph text-xs uppercase tracking-widestplus text-secondary hover:text-accent transition-colors duration-300 mb-12"
-            >
-              <ArrowLeft className="w-4 h-4" />
+            <Link to="/projects" className="link mb-12">
+              <ArrowLeft className="h-4 w-4" />
               All projects
             </Link>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="eyebrow mb-6">
-                Case study — {String(index + 1).padStart(2, '0')}
-              </p>
+            <div className="mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <h1 className="max-w-4xl font-serif text-2xl font-light tracking-tight text-foreground md:text-3xl">
+                {project.title}
+              </h1>
 
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-10">
-                <h1 className="font-heading text-5xl md:text-7xl font-light text-foreground tracking-tight max-w-4xl">
-                  {project.title}
-                </h1>
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noreferrer" className="btn-primary shrink-0">
+                  View source
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )}
+            </div>
 
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group inline-flex items-center gap-2 font-paragraph text-xs uppercase tracking-widestplus text-foreground border-b border-accent pb-2 hover:text-accent transition-colors duration-300 shrink-0"
-                  >
-                    View source
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+            <ul className="mb-16 flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <li key={tag} className="chip">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+
+            {project.image && (
+              <Image
+                src={project.image}
+                alt={`${project.title} screenshot`}
+                frameClassName="mb-16 aspect-[16/10] w-full rounded-lg"
+                className="h-full w-full object-cover"
+              />
+            )}
+
+            <div className="grid gap-16 md:grid-cols-3 lg:gap-24">
+              <div className="space-y-12 md:col-span-2">
+                {(
+                  [
+                    ['Overview', project.shortDescription],
+                    ['Problem', project.problemStatement],
+                    ['Approach', project.approachTaken],
+                    ['Results', project.resultsImpact],
+                  ] as const
+                ).map(
+                  ([heading, body]) =>
+                    body && (
+                      <section key={heading}>
+                        <h2 className="eyebrow mb-3">{heading}</h2>
+                        <p className="whitespace-pre-line font-sans text-lg text-foreground">
+                          {body}
+                        </p>
+                      </section>
+                    )
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2 mb-20">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="font-paragraph text-[0.65rem] uppercase tracking-widestplus text-secondary border border-light-gray px-3 py-1"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="grid md:grid-cols-3 gap-16 lg:gap-24">
-                <div className="md:col-span-2 space-y-16">
-                  {(
-                    [
-                      ['Overview', project.shortDescription],
-                      ['Problem', project.problemStatement],
-                      ['Approach', project.approachTaken],
-                      ['Results & Impact', project.resultsImpact],
-                    ] as const
-                  ).map(
-                    ([heading, body]) =>
-                      body && (
-                        <section key={heading}>
-                          <h2 className="eyebrow mb-6">{heading}</h2>
-                          <p className="font-heading text-xl md:text-2xl font-light text-foreground leading-relaxed whitespace-pre-line">
-                            {body}
-                          </p>
-                        </section>
-                      )
-                  )}
-                </div>
-
+              {project.toolsUsed?.length ? (
                 <aside className="md:col-span-1">
-                  {project.toolsUsed?.length ? (
-                    <div className="sticky top-32">
-                      <h3 className="eyebrow mb-6">Tools & Technologies</h3>
-                      <div>
-                        {project.toolsUsed.map((tool) => (
-                          <div
-                            key={tool}
-                            className="font-paragraph text-base text-dark-gray py-3 border-b border-light-gray"
-                          >
-                            {tool}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
+                  <div className="sticky top-32">
+                    <h2 className="eyebrow mb-4">Tools</h2>
+                    <ul className="space-y-2">
+                      {project.toolsUsed.map((tool) => (
+                        <li key={tool} className="font-sans text-base text-muted">
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </aside>
-              </div>
+              ) : null}
+            </div>
 
-              {next && next.id !== project.id && (
-                <div className="mt-28 pt-10 border-t border-light-gray">
-                  <Link to={`/projects/${next.id}`} className="group block">
-                    <p className="eyebrow mb-4">Next project</p>
-                    <span className="inline-flex items-center gap-4 font-heading text-3xl md:text-5xl font-light text-foreground group-hover:text-accent transition-colors duration-300">
-                      {next.title}
-                      <ArrowRight className="w-7 h-7 text-accent group-hover:translate-x-2 transition-transform duration-300" />
-                    </span>
-                  </Link>
-                </div>
-              )}
-            </motion.div>
+            {next && next.id !== project.id && (
+              <Link to={`/projects/${next.id}`} className="group mt-24 block">
+                <p className="eyebrow mb-2">Next project</p>
+                <span className="inline-flex items-center gap-4 font-serif text-xl font-light text-foreground transition-colors duration-200 group-hover:text-accent md:text-2xl">
+                  {next.title}
+                  <ArrowRight className="h-4 w-4 text-accent" />
+                </span>
+              </Link>
+            )}
           </>
         )}
       </main>

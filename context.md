@@ -54,34 +54,31 @@ Always run `npm run check && npm run build` before committing — both must pass
 
 ---
 
-## 3. Design system ("Lamplight" theme)
+## 3. Design system
 
-Dark, warm, editorial. Defined in `tailwind.config.ts` + `src/styles/global.css`.
+Dark, calm, content-first. **All raw values live as CSS variables in
+`src/styles/global.css` (`:root`)**; `tailwind.config.ts` *replaces* Tailwind's
+default colours, font sizes, spacing and radii with those variables, so only
+system values exist as classes (e.g. `p-5`, `text-5xl`, `w-64` generate nothing).
 
-**Colors** (Tailwind tokens — use these names, don't hardcode hex):
-- `background` `#0B0B10` — near-black indigo night
-- `panel` `#111118` — slightly lifted section background
-- `foreground` `#EAE8E1` — warm off-white ink
-- `dark-gray` `#B9B6C3` — muted body copy (name kept from template)
-- `secondary` `#8F8C9C` — muted labels
-- `light-gray` `#232331` — hairlines / borders (name kept from template)
-- `accent` `#E3A857` — **amber-gold** (the signature color; echoes the
-  streetlights/lanterns in Nitpreet's own photos)
-- `accent-dim` `#8A6A3B` — muted gold
-
-**Fonts** (loaded via Google Fonts in `index.html`):
-- `font-heading` → **Fraunces** (serif; used big, often `font-light` + `italic`
-  for the accented word)
-- `font-paragraph` → **Space Grotesk** (sans; body + all UI labels)
-
-**Recurring patterns / conventions:**
-- `.eyebrow` utility class = tiny uppercase wide-tracked label (e.g. `01 — About`).
-  Defined in `global.css`. Override color with `!text-accent` etc.
-- `.grain` class on the router Layout adds an animated film-grain overlay site-wide.
-- Titles usually render one word italic + gold: `Now <em className="text-accent">spinning</em>`.
-- Section reveals: `initial opacity/y` → `whileInView`, `ease: [0.16, 1, 0.3, 1]`.
-- Interior pages use the shared `<PageShell eyebrow title intro>` wrapper.
-- `prefers-reduced-motion` is respected in a few places (e.g. the vinyl spin).
+- **Colours (5):** `background`, `surface`, `foreground`, `muted` (≥7.5:1 contrast),
+  `accent` (amber `#e3a857`, used ONLY for links, the main button, focus rings and
+  small highlights like the selected poster / rating bars).
+- **Fonts:** `font-serif` (Fraunces, headings), `font-sans` (Space Grotesk, everything
+  else), `font-mono` only for file names / code.
+- **Type scale:** xs 12 / sm 14 / base 16 / lg 20 / xl 28 / 2xl 40 / 3xl 56 / `display` (hero).
+- **Spacing:** 1=4, 2=8, 3=12, 4=16, 6=24, 8=32, 12=48, 16=64, 24=96, 32=128 px.
+- **Radii:** sm 4 / md 8 / lg 16. Nested rule: inner = outer − padding
+  (card `rounded-lg p-2` → image `rounded-md`).
+- **Components:** `.btn-primary` (filled accent, one per view), `.link` (secondary
+  text action), `.chip` (filled tag, no border), `.eyebrow` (small label), `.hero-scrim`.
+- **Rules:** no italics for decoration, no borders/dividers (group with space),
+  no glows/blur/shadows/grain, one icon set (lucide, `h-4 w-4`, currentColor),
+  `tabular-nums` on dates/ratings/counts, motion only as feedback (≤200ms).
+- `<Image>` (`src/components/ui/image.tsx`) shows a pulsing skeleton until loaded —
+  use it for every image. `<CopyEmail>` gives a checkmark on copy.
+- Projects accept an optional `image` (real screenshot/GIF) that renders on cards.
+  RouteGrade's screenshot is `public/photos/routegrade-app.jpg`.
 
 ---
 
@@ -104,7 +101,6 @@ src/
     Footer.tsx                 # "Say hello" contact CTA + links
     PageShell.tsx              # shared interior-page frame (eyebrow/title/intro)
     SegmentedControl.tsx       # animated pill toggle (used on Music/Movies)
-    Head.tsx                   # ⚠️ DEAD Wix leftover, not imported anywhere — safe to delete
     ui/image.tsx               # thin <img> wrapper (kept old Wix call sites working)
     pages/
       HomePage.tsx             # hero + about + featured projects + experience + "Takes" + home base
@@ -325,7 +321,7 @@ Only commit/push when the owner asks.
   `trips.ts`
 - ⬜ Real reviews for Music albums & Movies (currently "Review coming soon")
 - ⬜ More trips appended to `trips.ts` as they happen
-- ⬜ (Optional) delete dead `src/components/Head.tsx`
+- ✅ Deleted dead `src/components/Head.tsx`
 - ⬜ (Optional) custom domain on Vercel
 - ⬜ (Nice-to-have) the site is one big JS bundle (~150KB gzipped); could
   code-split routes later if it grows.

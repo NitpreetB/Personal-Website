@@ -1,44 +1,67 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * "Lamplight" theme — near-black indigo night, warm off-white ink,
- * amber-gold accent. Token names are kept from the original template
- * (background/foreground/secondary/accent/light-gray/dark-gray) so every
- * page picks the palette up automatically.
+ * Every value here points at a CSS variable defined in src/styles/global.css.
+ * The defaults for colour, type size, spacing and radius are *replaced*
+ * (not extended), so only design-system values are available in classes.
  */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      background: 'var(--color-bg)',
+      surface: 'var(--color-surface)',
+      foreground: 'var(--color-text)',
+      muted: 'var(--color-muted)',
+      accent: 'var(--color-accent)',
+    },
+    fontFamily: {
+      serif: 'var(--font-serif)',
+      sans: 'var(--font-sans)',
+      mono: 'var(--font-mono)',
+    },
+    fontSize: {
+      xs: ['var(--text-xs)', { lineHeight: '1.4' }],
+      sm: ['var(--text-sm)', { lineHeight: '1.5' }],
+      base: ['var(--text-base)', { lineHeight: '1.6' }],
+      lg: ['var(--text-lg)', { lineHeight: '1.5' }],
+      xl: ['var(--text-xl)', { lineHeight: '1.25' }],
+      '2xl': ['var(--text-2xl)', { lineHeight: '1.15' }],
+      '3xl': ['var(--text-3xl)', { lineHeight: '1.05' }],
+      display: ['var(--text-display)', { lineHeight: '0.92' }],
+    },
+    spacing: {
+      0: '0',
+      px: '1px',
+      1: 'var(--space-1)',
+      2: 'var(--space-2)',
+      3: 'var(--space-3)',
+      4: 'var(--space-4)',
+      6: 'var(--space-6)',
+      8: 'var(--space-8)',
+      12: 'var(--space-12)',
+      16: 'var(--space-16)',
+      24: 'var(--space-24)',
+      32: 'var(--space-32)',
+    },
+    borderRadius: {
+      none: '0',
+      sm: 'var(--radius-sm)',
+      md: 'var(--radius-md)',
+      lg: 'var(--radius-lg)',
+      full: '9999px',
+    },
     extend: {
-      fontFamily: {
-        heading: ['Fraunces', 'Georgia', 'serif'],
-        paragraph: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-      },
-      colors: {
-        background: '#0B0B10',
-        panel: '#111118',
-        foreground: '#EAE8E1',
-        // muted label text
-        secondary: '#8F8C9C',
-        'secondary-foreground': '#0B0B10',
-        // slightly-muted body copy (name kept for compatibility)
-        'dark-gray': '#B9B6C3',
-        // hairlines & subtle fills (name kept for compatibility)
-        'light-gray': '#232331',
-        accent: '#E3A857',
-        'accent-dim': '#8A6A3B',
-        primary: '#EAE8E1',
-        'primary-foreground': '#0B0B10',
-        subtletext: '#8F8C9C',
-        destructive: '#DF3131',
-        destructiveforeground: '#FFFFFF',
-        gridline: '#232331',
-      },
       letterSpacing: {
-        widestplus: '0.25em',
+        wide: '0.12em',
       },
       maxWidth: {
-        site: '90rem',
+        site: '80rem',
+      },
+      transitionDuration: {
+        DEFAULT: '200ms',
       },
     },
   },

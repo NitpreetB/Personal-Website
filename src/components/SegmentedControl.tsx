@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 
 /**
- * Pill-style segmented control with a sliding active indicator.
+ * Segmented control with a sliding active indicator (confirms the selection).
  * `id` must be unique per instance — it namespaces the layout animation.
  */
 export default function SegmentedControl<T extends string>({
@@ -17,28 +17,30 @@ export default function SegmentedControl<T extends string>({
   value: T;
   onChange: (value: T) => void;
 }) {
+  // Outer radius md (8px) with 4px padding → inner radius sm (4px)
   return (
     <div className="flex flex-col gap-2">
       <span className="eyebrow">{label}</span>
-      <div className="flex flex-wrap gap-1 border border-light-gray p-1 w-fit">
+      <div className="flex w-fit flex-wrap gap-1 rounded-md bg-surface p-1" role="group" aria-label={label}>
         {options.map((opt) => {
           const active = opt.value === value;
           return (
             <button
               key={opt.value}
               onClick={() => onChange(opt.value)}
-              className={`relative px-4 py-2 font-paragraph text-xs uppercase tracking-widestplus transition-colors duration-300 ${
-                active ? 'text-background' : 'text-secondary hover:text-foreground'
+              aria-pressed={active}
+              className={`relative rounded-sm px-4 py-2 font-sans text-sm transition-colors duration-200 ${
+                active ? 'text-background' : 'text-muted hover:text-foreground'
               }`}
             >
               {active && (
                 <motion.span
                   layoutId={`segmented-${id}`}
-                  className="absolute inset-0 bg-accent"
-                  transition={{ type: 'spring', stiffness: 400, damping: 35 }}
+                  className="absolute inset-0 rounded-sm bg-foreground"
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
                 />
               )}
-              <span className="relative z-10">{opt.label}</span>
+              <span className="relative">{opt.label}</span>
             </button>
           );
         })}
