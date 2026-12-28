@@ -1,3 +1,3 @@
 # Nitpreet Bamra
 
-**Live site → https://nitpreetbamra.vercel.app **
+Live site → https://nitpreetbamra.vercel.app
