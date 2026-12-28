@@ -1,3 +1,3 @@
 # Nitpreet Bamra
 
-**Live site → https://personal-website-git-main-nitpreetbs-projects.vercel.app**
+**Live site → https://nitpreetbamra.vercel.app/projects **
